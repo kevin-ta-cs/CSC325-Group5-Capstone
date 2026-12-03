@@ -29,6 +29,27 @@ CATALOG_FIELDS = (
     "image_approved",
 )
 
+STAFF_ADMIN_DASHBOARD_CARD = """<article class="dashboard-card secondary">
+            <p class="eyebrow">For campus teams</p>
+            <h2>Central report management.</h2>
+            <p>Authorized staff can manage reports, categories, buildings, claim reviews, and item statuses in Payload Admin.</p>
+            <a href="/admin/">Open staff admin &nbsp;→</a>
+          </article>"""
+
+
+def _render_staff_admin_markup(request, page):
+    if request.user.is_staff:
+        page = page.replace(
+            "__STAFF_ADMIN_LINK__",
+            '<a href="/admin/">Staff administration</a>',
+        )
+        return page.replace("__STAFF_ADMIN_CARD__", STAFF_ADMIN_DASHBOARD_CARD)
+
+    return page.replace("__STAFF_ADMIN_LINK__", "").replace(
+        "__STAFF_ADMIN_CARD__",
+        "",
+    )
+
 
 REPORTS = (
     {
@@ -582,12 +603,7 @@ HOME_PAGE = """<!doctype html>
             <p>Edit or delete reports, track status, monitor claims, and see new smart matches as the catalog grows.</p>
             <a class="dashboard-action" href="__USER_DASHBOARD_URL__">Open your dashboard &nbsp;→</a>
           </article>
-          <article class="dashboard-card secondary">
-            <p class="eyebrow">For campus teams</p>
-            <h2>Central report management.</h2>
-            <p>Authorized staff can manage reports, categories, buildings, claim reviews, and item statuses in Payload Admin.</p>
-            <a href="/admin/">Open staff admin &nbsp;→</a>
-          </article>
+          __STAFF_ADMIN_CARD__
         </div>
       </div>
     </section>
@@ -608,7 +624,7 @@ HOME_PAGE = """<!doctype html>
         <h2>Account</h2>
         <a href="__ACCOUNT_URL__">Register or log in</a>
         <a href="__DASHBOARD_URL__">Your dashboard</a>
-        <a href="/admin/">Staff administration</a>
+        __STAFF_ADMIN_LINK__
       </div>
     </div>
     <div class="wrap copyright">© __YEAR__ FindIt. Built for safer campus returns.</div>
@@ -1125,7 +1141,7 @@ BROWSE_ITEMS_PAGE = """<!doctype html>
         <h2>Account</h2>
         <a href="__ACCOUNT_URL__">Register or log in</a>
         <a href="__DASHBOARD_URL__">Your dashboard</a>
-        <a href="/admin/">Staff administration</a>
+        __STAFF_ADMIN_LINK__
       </div>
     </div>
     <div class="wrap copyright">© __YEAR__ FindIt. Built for safer campus returns.</div>
@@ -1157,7 +1173,7 @@ def home_page(request):
         ("__YEAR__", str(date.today().year)),
     ):
         page = page.replace(placeholder, value)
-    return page
+    return _render_staff_admin_markup(request, page)
 
 
 def browse_items_page(request):
@@ -1180,7 +1196,7 @@ def browse_items_page(request):
         ("__THEME_SCRIPT__", _theme_script()),
     ):
         page = page.replace(placeholder, value)
-    return page
+    return _render_staff_admin_markup(request, page)
 
 
 FOUND_ITEM_DETAIL_PAGE = """<!doctype html>
@@ -1389,7 +1405,7 @@ FOUND_ITEM_DETAIL_PAGE = """<!doctype html>
       <div class="footer-column">
         <h2>Account</h2>
         <a href="__DASHBOARD_URL__">Your dashboard</a>
-        <a href="/admin/">Staff administration</a>
+        __STAFF_ADMIN_LINK__
       </div>
     </div>
     <div class="wrap copyright">© __YEAR__ FindIt. Built for safer campus returns.</div>
@@ -1576,10 +1592,13 @@ def found_item_detail_page(request, item, form, request_status):
         "__REQUEST_CONTENT__": str(request_content),
         "__THEME_SCRIPT__": _theme_script(),
     }
-    return re.sub(
-        r"__[A-Z_]+__",
-        lambda match: str(replacements[match.group(0)]),
-        FOUND_ITEM_DETAIL_PAGE,
+    return _render_staff_admin_markup(
+        request,
+        re.sub(
+            r"__[A-Z_]+__",
+            lambda match: str(replacements[match.group(0)]),
+            FOUND_ITEM_DETAIL_PAGE,
+        ),
     )
 
 
@@ -1866,7 +1885,7 @@ FOUND_ITEM_PAGE = """<!doctype html>
       <div class="footer-column">
         <h2>Account</h2>
         <a href="__DASHBOARD_URL__">Your dashboard</a>
-        <a href="/admin/">Staff administration</a>
+        __STAFF_ADMIN_LINK__
       </div>
     </div>
     <div class="wrap copyright">© __YEAR__ FindIt. Built for safer campus returns.</div>
@@ -2334,7 +2353,7 @@ def found_item_page(request, form, editing=False):
         ),
     ):
         page = page.replace(placeholder, value)
-    return page
+    return _render_staff_admin_markup(request, page)
 
 
 def _reported_item_card(request, item, show_reporter=False, can_approve_images=False):
@@ -2774,10 +2793,10 @@ USER_DASHBOARD_PAGE = """<!doctype html>
       <h2 id="requests-heading">Private information requests</h2>
       <div class="private-request-list">__INFORMATION_REQUESTS__</div>
     </section>
-    <section class="dashboard-feature" aria-labelledby="matching-heading">
-      <p class="section-eyebrow">AI-assisted matching</p>
-      <h2 id="matching-heading">Smart-match insights</h2>
-      <p>Matching features are not available yet. Your reports and private requests remain available above.</p>
+    <section class="dashboard-feature" aria-labelledby="photo-assistant-heading">
+      <p class="section-eyebrow">AI photo assistant</p>
+      <h2 id="photo-assistant-heading">Draft item details from a photo</h2>
+      <p>Upload a photo in your report form and choose “Analyze Photo with AI” to suggest item names, categories, colors, and descriptions. Review each suggestion before adding it to your report.</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -2795,7 +2814,7 @@ USER_DASHBOARD_PAGE = """<!doctype html>
       <div class="footer-column">
         <h2>Account</h2>
         <a href="__DASHBOARD_URL__">Your dashboard</a>
-        <a href="/admin/">Staff administration</a>
+        __STAFF_ADMIN_LINK__
       </div>
     </div>
     <div class="wrap copyright">© __YEAR__ FindIt. Built for safer campus returns.</div>
@@ -2904,7 +2923,7 @@ def user_dashboard_page(
         ("__THEME_SCRIPT__", _theme_script()),
     ):
         page = page.replace(placeholder, value)
-    return page
+    return _render_staff_admin_markup(request, page)
 
 
 def csrf_input(request):

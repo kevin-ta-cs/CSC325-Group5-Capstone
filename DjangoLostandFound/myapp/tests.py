@@ -996,6 +996,18 @@ class AuthenticationTests(TestCase):
 		self.assertContains(response, 'Claims tracked')
 		self.assertContains(response, 'Item status tracking')
 
+	def test_dashboard_explains_ai_photo_descriptions(self):
+		user = self.create_user()
+		self.client.force_login(user)
+
+		response = self.client.get(reverse('user_dashboard'))
+
+		self.assertContains(response, 'AI photo assistant')
+		self.assertContains(response, 'Draft item details from a photo')
+		self.assertContains(response, 'Analyze Photo with AI')
+		self.assertContains(response, 'item names, categories, colors, and descriptions')
+		self.assertNotContains(response, 'Matching features are not available yet')
+
 	def test_dashboard_member_since_uses_account_creation_date(self):
 		user = self.create_user()
 		user.date_joined = datetime(2020, 5, 17, 23, 45, tzinfo=timezone.utc)
@@ -1082,6 +1094,31 @@ class AuthenticationTests(TestCase):
 			html=True,
 		)
 		self.assertContains(response, 'data-theme-toggle')
+
+	def test_staff_administration_is_hidden_from_non_staff_users(self):
+		response = self.client.get(reverse('home'))
+		self.assertNotContains(response, 'href="/admin/"')
+		self.assertNotContains(response, 'Staff administration')
+		self.assertNotContains(response, 'Central report management')
+
+		member = self.create_user()
+		self.client.force_login(member)
+		response = self.client.get(reverse('user_dashboard'))
+		self.assertNotContains(response, 'href="/admin/"')
+		self.assertNotContains(response, 'Staff administration')
+
+	def test_staff_administration_is_visible_to_staff_users(self):
+		staff_user = self.create_user(username='staff-user')
+		staff_user.is_staff = True
+		staff_user.save(update_fields=['is_staff'])
+		self.client.force_login(staff_user)
+
+		home_response = self.client.get(reverse('home'))
+		self.assertContains(home_response, 'Staff administration')
+		self.assertContains(home_response, 'Central report management')
+
+		dashboard_response = self.client.get(reverse('user_dashboard'))
+		self.assertContains(dashboard_response, 'Staff administration')
 
 	def test_report_item_navigation_does_not_log_out_authenticated_users(self):
 		user = self.create_user()
