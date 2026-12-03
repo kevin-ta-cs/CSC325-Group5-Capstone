@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title|default:"FindIt Administration" }}{% endblock %}
+
+{% block dark-mode-vars %}
+  <link rel="stylesheet" href="{% static 'admin/css/dark_mode.css' %}">
+  <script src="{% static 'myapp/admin-theme.js' %}" defer></script>
+  <script src="{% static 'myapp/admin-actions.js' %}" defer></script>
+{% endblock %}
+
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'myapp/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name">
+    <a href="{% url 'admin:index' %}">
+      <span class="findit-brand-mark" aria-hidden="true"></span>
+      {{ site_header|default:"FindIt" }}
+    </a>
+    <span>Campus Lost &amp; Found</span>
+  </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

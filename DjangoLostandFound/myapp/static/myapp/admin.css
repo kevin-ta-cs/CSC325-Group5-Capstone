@@ -1,0 +1,742 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #075d56;
+  --secondary: #003e3a;
+  --accent: #8ce8d8;
+  --primary-fg: #fff;
+  --body-fg: #f1f7f5;
+  --body-bg: #071917;
+  --body-quiet-color: #c1d0cb;
+  --body-medium-color: #dce7e2;
+  --body-loud-color: #f1f7f5;
+  --error-fg: #ffb6bd;
+  --header-color: #fff;
+  --header-muted-color: #c1d0cb;
+  --header-branding-color: #fff;
+  --header-bg: #090a0b;
+  --header-link-color: #8ce8d8;
+  --breadcrumbs-fg: #c1d0cb;
+  --breadcrumbs-link-fg: #8ce8d8;
+  --breadcrumbs-bg: #122721;
+  --link-fg: #66d8c6;
+  --link-hover-color: #b7fff2;
+  --link-selected-fg: #8ce8d8;
+  --hairline-color: #668277;
+  --border-color: #668277;
+  --darkened-bg: #142c26;
+  --selected-bg: #20463b;
+  --selected-row: #1b382f;
+  --close-button-bg: #416157;
+  --close-button-hover-bg: #527367;
+  --findit-row-alt: #0b211d;
+  --findit-success-bg: #123b33;
+  --findit-success-fg: #d9fff3;
+  --findit-info-bg: #17324d;
+  --findit-info-fg: #d5e9ff;
+  --findit-debug-bg: #273532;
+  --findit-debug-fg: #e2ece8;
+  --findit-warning-bg: #403514;
+  --findit-warning-fg: #fff1bd;
+  --findit-error-bg: #431e23;
+  --findit-error-fg: #ffd9dc;
+  --findit-button-hover-bg: #8ce8d8;
+  --findit-button-hover-fg: #003e3a;
+  --findit-danger-bg: #7d2932;
+  --findit-danger-hover-bg: #a63a46;
+  --findit-danger-fg: #fff;
+  --findit-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary: #014d48;
+  --secondary: #003e3a;
+  --accent: #087c70;
+  --primary-fg: #fff;
+  --body-fg: #123b35;
+  --body-bg: #dce9e3;
+  --body-quiet-color: #35564d;
+  --body-medium-color: #26463f;
+  --body-loud-color: #123b35;
+  --error-fg: #a32633;
+  --header-color: #fff;
+  --header-muted-color: #c1d0cb;
+  --header-branding-color: #fff;
+  --header-bg: #090a0b;
+  --header-link-color: #8ce8d8;
+  --breadcrumbs-fg: #35564d;
+  --breadcrumbs-link-fg: #00695f;
+  --breadcrumbs-bg: #cbded6;
+  --link-fg: #00695f;
+  --link-hover-color: #003e3a;
+  --link-selected-fg: #014d48;
+  --hairline-color: #718d82;
+  --border-color: #718d82;
+  --darkened-bg: #fff;
+  --selected-bg: #c2ded4;
+  --selected-row: #e7f0ec;
+  --close-button-bg: #d4e4de;
+  --close-button-hover-bg: #bed4cc;
+  --findit-row-alt: #f1f6f4;
+  --findit-success-bg: #e2f5eb;
+  --findit-success-fg: #174e34;
+  --findit-info-bg: #e3f0ff;
+  --findit-info-fg: #173d68;
+  --findit-debug-bg: #e8eeeb;
+  --findit-debug-fg: #29473f;
+  --findit-warning-bg: #fff4d6;
+  --findit-warning-fg: #654d0c;
+  --findit-error-bg: #fde8e8;
+  --findit-error-fg: #762d34;
+  --findit-button-hover-bg: #087c70;
+  --findit-button-hover-fg: #fff;
+  --findit-danger-bg: #a6343e;
+  --findit-danger-hover-bg: #842731;
+  --findit-danger-fg: #fff;
+  --findit-shadow: 0 12px 32px rgb(14 48 40 / 16%);
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--body-bg);
+  color: var(--body-fg);
+  color-scheme: inherit;
+}
+
+.login {
+  background: var(--body-bg);
+}
+
+#header {
+  border-bottom: 1px solid var(--hairline-color);
+  background: var(--header-bg);
+  color: var(--header-color);
+}
+
+#header #logout-form button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--header-link-color);
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+#header #logout-form button:hover {
+  transform: none;
+  background: transparent;
+  color: var(--header-color);
+  text-decoration: underline;
+  box-shadow: none;
+}
+
+#branding #site-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+#branding #site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--header-branding-color);
+}
+
+#branding .findit-brand-mark {
+  position: relative;
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: #075d56;
+  color: #fff;
+}
+
+#branding .findit-brand-mark::before {
+  width: 13px;
+  height: 13px;
+  transform: translate(-2px, -2px);
+  border: 2.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+#branding .findit-brand-mark::after {
+  position: absolute;
+  width: 7px;
+  height: 2.5px;
+  transform: translate(5px, 5px) rotate(45deg);
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+#branding #site-name span {
+  color: var(--header-muted-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+#nav-sidebar .current-app .section:link,
+#nav-sidebar .current-app .section:visited {
+  color: var(--body-fg);
+}
+
+#nav-sidebar .current-app .section:hover,
+#nav-sidebar .current-app .section:focus {
+  color: var(--link-hover-color);
+}
+
+#nav-sidebar .module caption,
+#nav-sidebar .module caption a,
+#nav-sidebar .module caption a:link,
+#nav-sidebar .module caption a:visited {
+  color: var(--body-fg);
+}
+
+#user-tools {
+  color: var(--header-color);
+}
+
+#user-tools a {
+  color: var(--header-link-color);
+}
+
+#user-tools a:hover,
+#user-tools a:focus {
+  color: var(--header-color);
+}
+
+div.breadcrumbs {
+  border-bottom: 1px solid var(--hairline-color);
+  background: var(--breadcrumbs-bg);
+  color: var(--breadcrumbs-fg);
+}
+
+div.breadcrumbs a {
+  color: var(--breadcrumbs-link-fg);
+}
+
+#content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 3vw, 42px);
+  color: var(--body-fg);
+}
+
+.login #container {
+  background: var(--darkened-bg);
+  border-radius: 24px;
+  box-shadow: var(--findit-shadow);
+}
+
+.dashboard #content {
+  display: grid;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 1440px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 280px);
+  align-items: start;
+  gap: 24px;
+}
+
+.dashboard .titles-and-tools {
+  grid-column: 1 / -1;
+}
+
+.dashboard #content-main {
+  display: grid;
+  float: none;
+  width: auto;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-content: start;
+  gap: 24px;
+}
+
+.dashboard #content-main > .module {
+  min-width: 0;
+  margin: 0;
+}
+
+.dashboard #content-related {
+  position: static;
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.dashboard #content-related > .module {
+  margin: 0;
+}
+
+.dashboard .clear {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .dashboard #content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard #content-main {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+}
+
+#content h1 {
+  margin-bottom: 22px;
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.module,
+.inline-group,
+#changelist-filter,
+#changelist-form .results {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--darkened-bg);
+  box-shadow: var(--findit-shadow);
+}
+
+.module h2,
+.module caption,
+.inline-group h2,
+#changelist-filter h2 {
+  background: var(--selected-bg);
+  color: var(--body-fg);
+}
+
+:root[data-theme="light"] .module caption a:link,
+:root[data-theme="light"] .module caption a:visited,
+:root[data-theme="dark"] .module caption a:link,
+:root[data-theme="dark"] .module caption a:visited {
+  color: var(--link-fg);
+}
+
+:root[data-theme="light"] .module caption a:hover,
+:root[data-theme="light"] .module caption a:focus,
+:root[data-theme="dark"] .module caption a:hover,
+:root[data-theme="dark"] .module caption a:focus {
+  color: var(--link-hover-color);
+}
+
+.module h2,
+.module caption,
+.inline-group h2,
+#changelist-filter h2 {
+  padding: 13px 18px;
+  font-weight: 750;
+}
+
+.module table,
+.inline-group table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dashboard .module table th,
+.dashboard .module table td,
+#changelist table thead th,
+#result_list tbody td,
+#result_list tbody th {
+  border-color: var(--border-color);
+  padding: 12px 14px;
+}
+
+#result_list tbody tr:nth-child(odd),
+.row-form-errors {
+  background: var(--darkened-bg);
+}
+
+#result_list tbody tr:nth-child(even) {
+  background: var(--findit-row-alt);
+}
+
+#result_list tbody tr:hover {
+  background: var(--selected-bg);
+}
+
+input,
+textarea,
+select,
+.selector select,
+.vTextField,
+.vLargeTextField {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--body-bg);
+  color: var(--body-fg);
+  color-scheme: inherit;
+  padding: 10px 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+#content #changelist-search input[type="text"] {
+  box-sizing: border-box;
+  height: 42px;
+  min-height: 42px;
+  padding: 9px 12px;
+  vertical-align: middle;
+}
+
+#content button,
+#content input[type="submit"],
+#content input[type="button"],
+#content input[type="reset"],
+#content .submit-row input,
+#content a.button,
+#content .button,
+#content .object-tools a,
+#content .button.default,
+#content input[type="submit"].default,
+#content .submit-row input.default {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+#content button:hover,
+#content input[type="submit"]:hover,
+#content input[type="button"]:hover,
+#content input[type="reset"]:hover,
+#content .submit-row input:hover,
+#content a.button:hover,
+#content .button:hover,
+#content .object-tools a:hover,
+#content .button.default:hover,
+#content input[type="submit"].default:hover,
+#content .submit-row input.default:hover {
+  transform: translateY(-1px);
+  border-color: var(--findit-button-hover-bg);
+  background: var(--findit-button-hover-bg);
+  color: var(--findit-button-hover-fg);
+  box-shadow: var(--findit-shadow);
+}
+
+#content button:focus-visible,
+#content input[type="submit"]:focus-visible,
+#content a.button:focus-visible,
+#content .object-tools a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#content .findit-action-picker {
+  position: relative;
+  display: inline-block;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+#content .findit-action-label {
+  margin-right: 10px;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+
+#content .findit-action-native-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+#content .findit-action-trigger {
+  min-width: 190px;
+  justify-content: space-between;
+}
+
+#content .findit-action-trigger::after {
+  width: 0;
+  height: 0;
+  border-top: 5px solid currentColor;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+  content: "";
+}
+
+#content .findit-action-menu {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 6px);
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(260px, calc(100vw - 2rem));
+  max-height: min(12rem, calc(100vh - 2rem));
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--darkened-bg);
+  box-shadow: var(--findit-shadow);
+}
+
+#content .findit-action-menu[hidden] {
+  display: none;
+}
+
+#content .findit-action-menu button {
+  width: 100%;
+  min-height: 36px;
+  justify-content: flex-start;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--body-fg);
+  text-align: left;
+  box-shadow: none;
+}
+
+#content .findit-action-menu button:hover,
+#content .findit-action-menu button:focus-visible,
+#content .findit-action-menu button[aria-checked="true"] {
+  transform: none;
+  background: var(--selected-bg);
+  color: var(--body-fg);
+  box-shadow: none;
+}
+
+.deletelink,
+a.deletelink,
+input.deletelink {
+  border-color: var(--findit-danger-bg);
+  background: var(--findit-danger-bg);
+  color: var(--findit-danger-fg);
+}
+
+.deletelink:hover,
+a.deletelink:hover,
+input.deletelink:hover {
+  border-color: var(--findit-danger-hover-bg);
+  background: var(--findit-danger-hover-bg);
+  color: var(--findit-danger-fg);
+}
+
+.submit-row input:not(.default):not(.deletelink),
+.submit-row a:not(.deletelink) {
+  border-color: var(--border-color);
+  background: transparent;
+  color: var(--body-fg);
+  box-shadow: none;
+}
+
+.submit-row input:not(.default):not(.deletelink):hover,
+.submit-row a:not(.deletelink):hover {
+  border-color: var(--accent);
+  background: var(--selected-bg);
+  color: var(--link-hover-color);
+}
+
+.submit-row,
+.form-row,
+.aligned .form-row,
+.selector-chosen h2 {
+  border-color: var(--border-color);
+}
+
+.submit-row {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 16px 0;
+  box-shadow: none;
+}
+
+.object-tools a {
+  margin-left: 6px;
+}
+
+#content .selector .selector-add,
+#content .selector .selector-remove {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+#content .selector-available,
+#content .selector-chosen {
+  min-width: 0;
+}
+
+#content .selector select {
+  box-sizing: border-box;
+  height: 17.2em;
+  min-height: 17.2em;
+  max-height: none;
+  flex: 0 0 17.2em;
+  padding: 6px 10px;
+}
+
+#content .selector ul.selector-chooser {
+  display: flex;
+  width: 52px;
+  min-width: 52px;
+  flex: 0 0 52px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--selected-bg);
+}
+
+#content .selector-chooser li {
+  float: none;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  #content .selector {
+    flex-direction: column;
+  }
+
+  #content .selector select {
+    height: 13em;
+    min-height: 13em;
+    flex-basis: 13em;
+  }
+
+  #content .selector ul.selector-chooser {
+    width: 104px;
+    min-width: 104px;
+    height: 52px;
+    flex: 0 0 52px;
+    flex-direction: row;
+    justify-content: center;
+    padding: 4px 8px;
+    transform: none;
+  }
+}
+
+.paginator a,
+.paginator .this-page {
+  border-radius: 999px;
+}
+
+.paginator a:hover {
+  background: var(--selected-bg);
+}
+
+.help,
+p.help,
+form .help,
+div.help,
+.form-row .help,
+.quiet,
+.help-tooltip {
+  color: var(--breadcrumbs-fg);
+}
+
+.messagelist li {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.messagelist li.success {
+  background: var(--findit-success-bg);
+  color: var(--findit-success-fg);
+}
+
+.messagelist li.info {
+  background: var(--findit-info-bg);
+  color: var(--findit-info-fg);
+}
+
+.messagelist li.debug {
+  background: var(--findit-debug-bg);
+  color: var(--findit-debug-fg);
+}
+
+.messagelist li.warning {
+  background: var(--findit-warning-bg);
+  color: var(--findit-warning-fg);
+}
+
+.messagelist li.error,
+.errornote {
+  background: var(--findit-error-bg);
+  color: var(--findit-error-fg);
+}
+
+.errorlist,
+.errornote {
+  color: var(--findit-error-fg);
+}
+
+@media (max-width: 767px) {
+  #content {
+    padding: 20px 14px;
+  }
+
+  .dashboard #content-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #branding #site-name {
+    display: block;
+  }
+
+  #branding #site-name span {
+    display: block;
+  }
+}

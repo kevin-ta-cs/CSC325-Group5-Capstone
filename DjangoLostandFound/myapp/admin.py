@@ -6,6 +6,11 @@ from django.utils.html import format_html
 from .models import FoundItem
 
 
+admin.site.site_header = "FindIt"
+admin.site.site_title = "FindIt Administration"
+admin.site.index_title = "Campus Lost & Found administration"
+
+
 class FoundItemAdminForm(forms.ModelForm):
     image = forms.ImageField(
         required=False,
