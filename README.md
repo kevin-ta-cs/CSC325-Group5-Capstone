@@ -147,6 +147,26 @@ uploads.
 
    On Windows, run `py manage.py runserver` or `python manage.py runserver`, depending on which command works on your installation.
 
+   To let other devices on your trusted local network use the same local
+   server, find the host computer's LAN IP address, add it to `.env`, and
+   start Django listening on the network:
+
+   ```dotenv
+   DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,192.168.1.25
+   ```
+
+   ```bash
+   python3 manage.py runserver 0.0.0.0:8000
+   ```
+
+   Replace `192.168.1.25` with the host computer's actual LAN IP. Other devices
+   should open `http://192.168.1.25:8000` (using that same IP). The host
+   computer must remain on and connected, and its firewall must allow access
+   on port 8000. This Django development server is for trusted local-network
+   testing, not public internet hosting. Uploaded files are stored on the host
+   computer; images from other devices remain private until approved by an
+   administrator.
+
 ## Running Automated Tests
 
 From the `DjangoLostandFound` directory, run:
