@@ -1590,6 +1590,7 @@ def found_item_detail_page(request, item, form, request_status):
         "__NOTICES__": str(notices),
         "__OWNERSHIP_QUESTION__": str(ownership_question),
         "__REQUEST_CONTENT__": str(request_content),
+        "__STAFF_ADMIN_LINK__": "__STAFF_ADMIN_LINK__",
         "__THEME_SCRIPT__": _theme_script(),
     }
     return _render_staff_admin_markup(
