@@ -218,6 +218,3 @@ Automated tests verify that:
 - Users can still submit reports successfully.
 - Submitted reports are saved despite the AI failure.
 
-## AI Usage
-
-The team should document any AI tools used during development, including how generated suggestions were reviewed, tested, and corrected before being included in the project.
