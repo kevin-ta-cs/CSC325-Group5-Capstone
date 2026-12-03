@@ -179,5 +179,10 @@ MAILERS = {
 }
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://localhost:8000",
+    origin.strip()
+    for origin in os.getenv(
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "https://localhost:8000",
+    ).split(",")
+    if origin.strip()
 ]
