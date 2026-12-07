@@ -419,16 +419,6 @@ uploads.
 - Photo-analysis uploads are validated for format, size, image integrity, and
   dimensions before being sent to Gemini.
 
-## Known Limitations
-
-- Item claiming is not fully implemented; the interface labels it as a future feature.
-- `DEBUG` is currently enabled, and the Django settings are development-oriented.
-- AI-generated descriptions and possible matches may be inaccurate and require
-  user review.
-- Live AI features depend on Gemini configuration and service availability.
-- Local image storage is not shared across machines; shared storage requires
-  optional S3-compatible configuration.
-- Static sample listings have no reporter to receive private information requests.
 
 ## AI Usage
 
