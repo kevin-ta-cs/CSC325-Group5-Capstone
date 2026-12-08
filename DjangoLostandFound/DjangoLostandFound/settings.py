@@ -28,12 +28,9 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv(
-        "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,[::1]",
-    ).split(",")
-    if host.strip()
+    "localhost",
+    "127.0.0.1",
+    "csc325-group5-capstone-1.onrender.com",
 ]
 
 
@@ -180,4 +177,5 @@ MAILERS = {
 
 CSRF_TRUSTED_ORIGINS = [
     "https://localhost:8000",
+    "https://csc325-group5-capstone-1.onrender.com",
 ]
