@@ -51,6 +51,7 @@ jobs:
     env:
       MONGODB_URI: mongodb://localhost:27017/
       DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      DJANGO_DEBUG: "True"
 
     steps:
       - name: Checkout repository
@@ -99,6 +100,20 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Collect Django static files
+        working-directory: DjangoLostandFound
+        env:
+          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+          DJANGO_DEBUG: "False"
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        run: python manage.py collectstatic --noinput
 
       - name: Prepare deployment package
         run: |

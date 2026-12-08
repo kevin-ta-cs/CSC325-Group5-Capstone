@@ -357,6 +357,56 @@ from Git. For shared or deployed use, configure an S3-compatible object-storage
 bucket as described below so every application instance can access the same
 uploads.
 
+# Running the Project
+
+## Prerequisites
+- Python 3.13 or a version compatible with the project's dependencies
+- Git
+- Access to the team's MongoDB database
+
+## Installation and Setup
+
+1. Clone the repository and open it in VS Code.
+2. Open a terminal in the project directory.
+3. Install the required dependencies:
+
+   ```bash
+   python3 -m pip install -r requirements.txt
+   ```
+
+   On Windows, use `py` if the Python launcher is installed, or `python` otherwise. If neither command works, install Python and enable **Add python.exe to PATH** in the installer, then restart VS Code.
+
+4. Copy `.env.example` to `.env` inside the outer `DjangoLostandFound` folder,
+   alongside `manage.py`. Set your own authorized credentials in `.env`; never
+   commit or share it.
+
+   For uploads shared across machines or deployment instances, create a
+   private S3 bucket in AWS. Keep **Block all public access** enabled and use
+   **Bucket owner enforced** object ownership. Give the app an IAM role where
+   possible; otherwise, create access keys for a dedicated IAM user whose
+   policy is limited to this bucket. The app needs `s3:GetObject`,
+   `s3:PutObject`, and `s3:DeleteObject` for the bucket's
+   `found_item_images/*` objects.
+
+   Set the bucket name and AWS region in `.env` for local testing, or in your
+   hosting provider's runtime environment/secrets for deployment:
+
+   ```dotenv
+   AWS_STORAGE_BUCKET_NAME=your-private-bucket-name
+   AWS_S3_REGION_NAME=your-bucket-region
+   AWS_ACCESS_KEY_ID=your-dedicated-access-key
+   AWS_SECRET_ACCESS_KEY=your-dedicated-secret-key
+   ```
+
+   Do not add credentials to source control. For AWS S3, leave
+   `AWS_S3_ENDPOINT_URL` unset. The application serves images from the private
+   bucket through its existing permission-checked route, so the bucket does
+   not need public access or browser CORS rules. If
+   `AWS_STORAGE_BUCKET_NAME` is unset, uploads remain local and are not shared.
+   Existing local uploads are not copied automatically; migrate them to the
+   bucket while preserving their `found_item_images/...` paths.
+
+5. Navigate to the Django application directory:
 ## Running the Project
 
 - **Prerequisites:** Python 3.13 (used by CI), Git, and access to MongoDB.
@@ -391,6 +441,7 @@ uploads.
   AWS_S3_ENDPOINT_URL=https://your-s3-compatible-endpoint
   ```
 
+6. Start the development server:
   `AWS_S3_ENDPOINT_URL` is only needed for compatible providers; AWS role-based
   credentials may be used instead of access-key variables.
 

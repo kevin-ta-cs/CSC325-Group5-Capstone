@@ -25,7 +25,7 @@ load_dotenv(BASE_DIR / ".env")
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in {"1", "true", "yes", "on"}
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -50,6 +50,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -133,6 +134,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+WHITENOISE_MAX_AGE = 31536000 if not DEBUG else 0
 
 MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
@@ -143,6 +146,14 @@ if media_storage_bucket:
         "bucket_name": media_storage_bucket,
         "querystring_auth": True,
     }
+    media_storage_access_key = os.getenv("AWS_ACCESS_KEY_ID") or os.getenv(
+        "AWS_ACCESS_KEY"
+    )
+    media_storage_secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
+    if media_storage_access_key:
+        media_storage_options["access_key"] = media_storage_access_key
+    if media_storage_secret_key:
+        media_storage_options["secret_key"] = media_storage_secret_key
     media_storage_region = os.getenv("AWS_S3_REGION_NAME")
     if media_storage_region:
         media_storage_options["region_name"] = media_storage_region
@@ -163,7 +174,11 @@ else:
 STORAGES = {
     "default": default_media_storage,
     "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
     },
 }
 
