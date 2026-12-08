@@ -6,7 +6,7 @@ from datetime import date, datetime, time, timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import httpx2
+import httpx
 from PIL import Image
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
@@ -288,7 +288,7 @@ class PhotoAnalysisTests(SimpleTestCase):
 		):
 			gemini_client.return_value.__enter__.return_value = gemini_client.return_value
 			gemini_client.return_value.models.generate_content.side_effect = (
-				httpx2.TimeoutException('private timeout details')
+				httpx.TimeoutException('private timeout details')
 			)
 			with self.assertRaisesMessage(
 				PhotoAnalysisError,
@@ -314,14 +314,14 @@ class PhotoAnalysisTests(SimpleTestCase):
 				analyze_item_photo(self.create_image())
 
 	def test_gemini_network_error_becomes_friendly_unavailable_error(self):
-		request = httpx2.Request('POST', 'https://example.test')
+		request = httpx.Request('POST', 'https://example.test')
 		with (
 			patch.dict(os.environ, {'GEMINI_API_KEY': 'unit-test-key'}),
 			patch('myapp.photo_analysis.genai.Client') as gemini_client,
 		):
 			gemini_client.return_value.__enter__.return_value = gemini_client.return_value
 			gemini_client.return_value.models.generate_content.side_effect = (
-				httpx2.ConnectError('private network detail', request=request)
+				httpx.ConnectError('private network detail', request=request)
 			)
 			with self.assertRaisesMessage(
 				PhotoAnalysisError,

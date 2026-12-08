@@ -2,7 +2,7 @@ import json
 import logging
 import os
 
-import httpx2
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -175,7 +175,7 @@ def find_possible_matches(*, item_name, description="", color="", location="", c
                     response_schema=MATCH_RESPONSE_SCHEMA,
                 ),
             )
-    except (genai_errors.APIError, httpx2.HTTPError) as error:
+    except (genai_errors.APIError, httpx.HTTPError) as error:
         logger.exception("Gemini matching request failed")
         raise MatchingError("AI matching is temporarily unavailable.") from error
 
