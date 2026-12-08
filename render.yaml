@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: csc325-group5-capstone
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: cd DjangoLostandFound && gunicorn DjangoLostandFound.wsgi:application
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: MONGODB_URI
+        sync: false
