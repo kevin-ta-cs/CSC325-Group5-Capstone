@@ -51,6 +51,7 @@ jobs:
     env:
       MONGODB_URI: mongodb://localhost:27017/
       DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      DJANGO_DEBUG: "True"
 
     steps:
       - name: Checkout repository
