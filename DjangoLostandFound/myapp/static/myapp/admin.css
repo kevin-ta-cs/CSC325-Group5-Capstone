@@ -686,35 +686,35 @@ div.help,
   color: var(--breadcrumbs-fg);
 }
 
-.messagelist li {
+ul.messagelist li {
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 12px 16px 12px 65px;
 }
 
-.messagelist li.success {
-  background: var(--findit-success-bg);
+ul.messagelist li.success {
+  background-color: var(--findit-success-bg);
   color: var(--findit-success-fg);
 }
 
-.messagelist li.info {
-  background: var(--findit-info-bg);
+ul.messagelist li.info {
+  background-color: var(--findit-info-bg);
   color: var(--findit-info-fg);
 }
 
-.messagelist li.debug {
-  background: var(--findit-debug-bg);
+ul.messagelist li.debug {
+  background-color: var(--findit-debug-bg);
   color: var(--findit-debug-fg);
 }
 
-.messagelist li.warning {
-  background: var(--findit-warning-bg);
+ul.messagelist li.warning {
+  background-color: var(--findit-warning-bg);
   color: var(--findit-warning-fg);
 }
 
-.messagelist li.error,
+ul.messagelist li.error,
 .errornote {
-  background: var(--findit-error-bg);
+  background-color: var(--findit-error-bg);
   color: var(--findit-error-fg);
 }
 

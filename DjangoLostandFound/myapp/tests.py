@@ -10,8 +10,10 @@ import httpx2
 from PIL import Image
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
+from django.contrib.staticfiles import finders
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, SimpleTestCase, TestCase, override_settings
+from django.template.loader import render_to_string
 from django.urls import reverse
 from google import genai
 from google.genai import errors as genai_errors
@@ -30,6 +32,23 @@ from .photo_analysis import (
 
 User = get_user_model()
 GeminiClient = genai.Client
+
+
+class StaffAdministrationTests(SimpleTestCase):
+	def test_admin_template_loads_findit_custom_assets(self):
+		rendered = render_to_string(
+			'admin/base_site.html',
+			{'title': 'Site administration'},
+		)
+
+		self.assertIn('/static/myapp/admin.css', rendered)
+		self.assertIn('/static/myapp/admin-theme.js', rendered)
+		self.assertIn('/static/myapp/admin-actions.js', rendered)
+
+	def test_admin_custom_styles_and_scripts_are_discoverable(self):
+		self.assertIsNotNone(finders.find('myapp/admin.css'))
+		self.assertIsNotNone(finders.find('myapp/admin-theme.js'))
+		self.assertIsNotNone(finders.find('myapp/admin-actions.js'))
 
 
 class PhotoAnalysisTests(SimpleTestCase):

@@ -107,31 +107,35 @@ uploads.
 
    On Windows, use `py` if the Python launcher is installed, or `python` otherwise. If neither command works, install Python and enable **Add python.exe to PATH** in the installer, then restart VS Code.
 
-4. Create a `.env` file inside the outer `DjangoLostandFound` folder, alongside `manage.py`.
+4. Copy `.env.example` to `.env` inside the outer `DjangoLostandFound` folder,
+   alongside `manage.py`. Set your own authorized credentials in `.env`; never
+   commit or share it.
 
+   For uploads shared across machines or deployment instances, create a
+   private S3 bucket in AWS. Keep **Block all public access** enabled and use
+   **Bucket owner enforced** object ownership. Give the app an IAM role where
+   possible; otherwise, create access keys for a dedicated IAM user whose
+   policy is limited to this bucket. The app needs `s3:GetObject`,
+   `s3:PutObject`, and `s3:DeleteObject` for the bucket's
+   `found_item_images/*` objects.
 
-5. Replace the placeholders with your own authorized credentials. Never commit or share the `.env` file.
-
-   For shared uploads, also configure an S3-compatible bucket and add its
-   settings to the deployment environment (or the `.env` file for local
-   testing):
+   Set the bucket name and AWS region in `.env` for local testing, or in your
+   hosting provider's runtime environment/secrets for deployment:
 
    ```dotenv
-   AWS_STORAGE_BUCKET_NAME=your-private-bucket
+   AWS_STORAGE_BUCKET_NAME=your-private-bucket-name
    AWS_S3_REGION_NAME=your-bucket-region
-   AWS_ACCESS_KEY_ID=your-access-key
-   AWS_SECRET_ACCESS_KEY=your-secret-key
+   AWS_ACCESS_KEY_ID=your-dedicated-access-key
+   AWS_SECRET_ACCESS_KEY=your-dedicated-secret-key
    ```
 
-   Use credentials with access only to that bucket. On AWS, an instance role
-   can provide credentials instead of access-key environment variables. For
-   S3-compatible providers, set `AWS_S3_ENDPOINT_URL` to the provider's
-   endpoint. Keep the bucket private; the application serves images through
-   its existing permission-checked image route. If
-   `AWS_STORAGE_BUCKET_NAME` is not set, uploads remain local and are not
-   shared between machines or deployments. Previously uploaded local files
-   are not copied automatically; copy them to the bucket using their existing
-   storage paths before switching to shared storage.
+   Do not add credentials to source control. For AWS S3, leave
+   `AWS_S3_ENDPOINT_URL` unset. The application serves images from the private
+   bucket through its existing permission-checked route, so the bucket does
+   not need public access or browser CORS rules. If
+   `AWS_STORAGE_BUCKET_NAME` is unset, uploads remain local and are not shared.
+   Existing local uploads are not copied automatically; migrate them to the
+   bucket while preserving their `found_item_images/...` paths.
 
 6. Navigate to the Django application directory:
 
