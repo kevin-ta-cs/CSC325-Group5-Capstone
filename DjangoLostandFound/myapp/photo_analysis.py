@@ -4,7 +4,7 @@ import os
 import warnings
 from io import BytesIO
 
-import httpx2
+import httpx
 from django.core.files.uploadedfile import UploadedFile
 from google import genai
 from google.genai import errors as genai_errors
@@ -149,7 +149,7 @@ def analyze_item_photo(uploaded_image):
                     response_schema=PHOTO_ANALYSIS_SCHEMA,
                 ),
             )
-    except httpx2.TimeoutException as error:
+    except httpx.TimeoutException as error:
         logger.exception("Gemini photo analysis request timed out")
         raise PhotoAnalysisError(
             "Photo analysis is taking too long. Please try again."
@@ -164,7 +164,7 @@ def analyze_item_photo(uploaded_image):
         raise PhotoAnalysisError(
             "Photo analysis is temporarily unavailable. Please try again."
         ) from error
-    except httpx2.HTTPError as error:
+    except httpx.HTTPError as error:
         logger.exception("Gemini photo analysis request failed")
         raise PhotoAnalysisError(
             "Photo analysis is temporarily unavailable. Please try again."

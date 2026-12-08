@@ -99,7 +99,7 @@ lost and found reports in the reporting form.
 ## System Architecture
 
 ```mermaid
-flowchart LR
+floflowchart LR
     Browser["Browser\nHTML, CSS, JavaScript"]
     Routes["Django URL Routing"]
     Views["Views and Forms"]
