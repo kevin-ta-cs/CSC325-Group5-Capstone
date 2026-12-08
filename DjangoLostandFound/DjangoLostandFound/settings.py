@@ -147,6 +147,14 @@ if media_storage_bucket:
         "bucket_name": media_storage_bucket,
         "querystring_auth": True,
     }
+    media_storage_access_key = os.getenv("AWS_ACCESS_KEY_ID") or os.getenv(
+        "AWS_ACCESS_KEY"
+    )
+    media_storage_secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
+    if media_storage_access_key:
+        media_storage_options["access_key"] = media_storage_access_key
+    if media_storage_secret_key:
+        media_storage_options["secret_key"] = media_storage_secret_key
     media_storage_region = os.getenv("AWS_S3_REGION_NAME")
     if media_storage_region:
         media_storage_options["region_name"] = media_storage_region

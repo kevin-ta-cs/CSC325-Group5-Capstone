@@ -137,13 +137,13 @@ uploads.
    Existing local uploads are not copied automatically; migrate them to the
    bucket while preserving their `found_item_images/...` paths.
 
-6. Navigate to the Django application directory:
+5. Navigate to the Django application directory:
 
    ```bash
    cd DjangoLostandFound
    ```
 
-7. Start the development server:
+6. Start the development server:
 
    ```bash
    python3 manage.py runserver
