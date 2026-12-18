@@ -478,3 +478,7 @@ uploads.
   to assist with code implementation, testing, and documentation.
 
 AI-generated suggestions were reviewed and tested during development.
+
+
+## Deployment Link
+https://csc325-group5-capstone-1.onrender.com
